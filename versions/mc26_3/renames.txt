@@ -1,0 +1,12 @@
+# 26.3 renamed or moved these. Applied after the 26.2 renames, then compiled against 26.3.
+\bModConfig\.Type\.COMMON\b => ModConfig.Type.LOCAL
+# blocks no longer have codecs
+^    public static final MapCodec<\w+> CODEC = simpleCodec\(\w+::new\);$ => 
+^    protected @NotNull MapCodec<\w+> codec\(\) \{ return CODEC; \}$ => 
+\.drop\((\w+), false\) => .drop($1, false, net.minecraft.util.Prediction.SERVER_ONLY)
+# input comes through SDL: key values are SDL scancodes
+\be\.scancode\(\) => e.keycode()
+# Level.createFireworks takes a play-sound flag
+createFireworks\(DDDDDDLjava/util/List;\)V => createFireworks(DDDDDDLjava/util/List;Z)V
+List<FireworkExplosion> explosions, Operation<Void> original\) \{ => List<FireworkExplosion> explosions, boolean playSound, Operation<Void> original) {
+original\.call\(level, x, y, z, dx, dy, dz, explosions\); => original.call(level, x, y, z, dx, dy, dz, explosions, playSound);

@@ -1,0 +1,10 @@
+# 1.21.11 renamed or moved these. Applied after the 1.21.6 and 1.21.9 renames, then compiled against 1.21.11.
+\bnet\.minecraft\.resources\.ResourceLocation\b => net.minecraft.resources.Identifier
+\bResourceLocation\b => Identifier
+\.location\(\) => .identifier()
+\bnet\.minecraft\.Util\b => net.minecraft.util.Util
+\bg\.submitOutline\( => g.renderOutline(
+\b(player|source)\.hasPermissions?\((who\.opLevel|e\.who\(\)\.opLevel|Math\.max\(who\.opLevel, 2\))\) => $1.permissions().hasPermission(new net.minecraft.server.permissions.Permission.HasCommandLevel(net.minecraft.server.permissions.PermissionLevel.byId($2)))
+\bcam\.getLeftVector\(\) => new Vector3f(cam.leftVector())
+\bcam\.getUpVector\(\) => new Vector3f(cam.upVector())
+getMainCamera\(\)\.getPosition\(\) => getMainCamera().position()

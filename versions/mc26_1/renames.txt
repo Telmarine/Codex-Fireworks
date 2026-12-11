@@ -1,0 +1,36 @@
+# 26.1 renamed or moved these. Applied after the 1.21.6, 1.21.9 and 1.21.11 renames, with the files in
+# versions/e26 in place of their common copies, then compiled against 26.1.
+\bnet\.minecraft\.client\.gui\.GuiGraphics\b => net.minecraft.client.gui.GuiGraphicsExtractor
+\bGuiGraphics\b => GuiGraphicsExtractor
+\.drawString\( => .text(
+public void render\(@NotNull GuiGraphicsExtractor => public void extractRenderState(@NotNull GuiGraphicsExtractor
+public void renderBackground\(@NotNull GuiGraphicsExtractor => public void extractBackground(@NotNull GuiGraphicsExtractor
+super\.render\(g, => super.extractRenderState(g,
+super\.renderBackground\(g, => super.extractBackground(g,
+^import net\.minecraft\.client\.renderer\.LightTexture;$ => import net.minecraft.util.LightCoordsUtil;
+\bLightTexture\.FULL_BRIGHT\b => LightCoordsUtil.FULL_BRIGHT
+new CharacterEvent\(c, mods\) => new CharacterEvent(c)
+onChar\(\(char\) e\.codepoint\(\), e\.modifiers\(\)\) => onChar((char) e.codepoint(), 0)
+\.displayClientMessage\((.*), true\); => .sendOverlayMessage($1);
+\.displayClientMessage\((.*), false\); => .sendSystemMessage($1);
+# recipes: one shared instance per custom recipe, no crafting category or registries
+public (PatternCopyRecipe|RocketCopyRecipe)\(CraftingBookCategory category\) \{ => public $1() {
+^        super\(category\);$ => 
+assemble\(@NotNull CraftingInput input, @NotNull HolderLookup\.Provider registries\) => assemble(@NotNull CraftingInput input)
+if \(!s\.getCraftingRemainder\(\)\.isEmpty\(\)\) \{ => if (s.getCraftingRemainder() != null) {
+out\.set\(i, s\.getCraftingRemainder\(\)\); => out.set(i, s.getCraftingRemainder().create());
+new SavedDataType<>\(ShowNames\.FILE, => new SavedDataType<>(net.minecraft.resources.Identifier.fromNamespaceAndPath(CodexFireworks.MOD_ID, "shows"),
+protected int getLightColor\(float partialTick\) => protected int getLightCoords(float partialTick)
+# container screens: size passed to the constructor, drawing split into background and labels
+^        super\(menu, inventory, title\);$ =>         super(menu, inventory, title, imageW, imageH);
+^        this\.image(Width|Height) = image(W|H);$ => 
+protected void renderBg\(@NotNull GuiGraphicsExtractor g, float partial, int mx, int my\) \{ => public void extractBackground(@NotNull GuiGraphicsExtractor g, int mx, int my, float partial) {\n        super.extractBackground(g, mx, my, partial);
+protected void renderLabels\(@NotNull GuiGraphicsExtractor g, => protected void extractLabels(@NotNull GuiGraphicsExtractor g,
+^\s*renderTooltip\(g, mx, my\);$ => 
+\bg\.drawCenteredString\( => g.centeredText(
+\bg\.renderOutline\( => g.outline(
+\bnet\.minecraft\.world\.inventory\.ClickType\b => net.minecraft.world.inventory.ContainerInput
+\bClickType type\) => ContainerInput type)
+\bg\.renderFakeItem\( => g.fakeItem(
+\bg\.renderItem\( => g.item(
+\bg\.renderItemDecorations\( => g.itemDecorations(

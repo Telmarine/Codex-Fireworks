@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "#c:dyes"
+  ],
+  "result": {
+    "id": "codex_fireworks:pattern_card",
+    "count": 1
+  }
+}

@@ -1,0 +1,5 @@
+# 26.2 renamed or moved these. Applied after the 26.1 renames, then compiled against 26.2.
+\bmc\.screen\b => mc.gui.screen()
+\b(mc|Minecraft\.getInstance\(\))\.setScreen\( => $1.gui.setScreen(
+\.getMainCamera\(\) => .mainCamera()
+\bf\.isColor\(\) => TextColor.fromLegacyFormat(f) != null

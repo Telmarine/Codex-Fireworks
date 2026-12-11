@@ -1,0 +1,11 @@
+# 1.21.9 renamed or moved these. Applied after the 1.21.6 renames, then compiled against 1.21.10.
+import net\.minecraft\.client\.particle\.TextureSheetParticle; => import net.minecraft.client.particle.SingleQuadParticle;
+^import net\.minecraft\.client\.particle\.ParticleRenderType;$ => 
+extends TextureSheetParticle \{ => extends SingleQuadParticle {
+^        super\(level, sx, sy, sz\);$ =>         super(level, sx, sy, sz, sprites.first());
+public @NotNull ParticleRenderType getRenderType\(\) \{ => protected @NotNull Layer getLayer() {
+return ParticleRenderType\.PARTICLE_SHEET_TRANSLUCENT; => return Layer.TRANSLUCENT;
+\(type, level, x, y, z, dx, dy, dz\) -> => (type, level, x, y, z, dx, dy, dz, random) ->
+\bg\.renderOutline\( => g.submitOutline(
+level\.addParticle\(ParticleTypes\.FLASH, => level.addParticle(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.FLASH, -1),
+getGameProfile\(\)\.getName\(\) => getGameProfile().name()

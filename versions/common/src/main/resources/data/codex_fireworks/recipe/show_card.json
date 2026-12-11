@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "codex_fireworks:show_card",
+    "count": 1
+  }
+}

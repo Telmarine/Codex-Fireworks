@@ -1,10 +1,27 @@
 # Codex: Fireworks
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=for-the-badge) ![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-E68A2E?style=for-the-badge) ![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-5865F2?style=for-the-badge) ![Type](https://img.shields.io/badge/Type-Quality%20of%20Life-8A2BE2?style=for-the-badge) [![Source](https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Telmarine/Codex-Fireworks)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20--%2026.3-62B47A?style=for-the-badge) ![NeoForge](https://img.shields.io/badge/NeoForge-21.1%20--%2026.3-E68A2E?style=for-the-badge) ![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-5865F2?style=for-the-badge) ![Type](https://img.shields.io/badge/Type-Quality%20of%20Life-8A2BE2?style=for-the-badge) [![Source](https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Telmarine/Codex-Fireworks)
 
-A firework mod for NeoForge 1.21.1. It adds new burst shapes, rockets that pop into formations of up to 8 bursts (each with its own offset and delay), drawn patterns, launchers and timed shows, with hopper/pipe, Create and CC: Tweaked support. Install it on both the server and the client.
+A firework mod for NeoForge 1.21.1 and up. It adds new burst shapes, rockets that pop into formations of up to 8 bursts (each with its own offset and delay), drawn patterns, launchers and timed shows, with hopper/pipe, Create and CC: Tweaked support. Install it on both the server and the client.
 
 Rockets made by this mod are normal vanilla firework rockets with extra data. They also carry plain vanilla stars, so if the mod is turned off or removed they still fly and pop like any other rocket.
+
+## Versions
+
+Every jar has the same features, configs and commands. Grab the one for your Minecraft version.
+
+| Minecraft | Jar |
+| --- | --- |
+| 1.21.1 | `codex_fireworks-<version>.jar` |
+| 1.21.3 - 1.21.5 | `codex_fireworks-<version>-1.21.3-5.jar` |
+| 1.21.6 - 1.21.8 | `codex_fireworks-<version>-1.21.6-8.jar` |
+| 1.21.9 - 1.21.10 | `codex_fireworks-<version>-1.21.9-10.jar` |
+| 1.21.11 | `codex_fireworks-<version>-1.21.11.jar` |
+| 26.1.x | `codex_fireworks-<version>-26.1.jar` |
+| 26.2.x | `codex_fireworks-<version>-26.2.jar` |
+| 26.3.x | `codex_fireworks-<version>-26.3.jar` |
+
+1.21.2 isn't supported (NeoForge only had beta builds for it). The Create Deployer copying and the CC: Tweaked peripherals are in the 1.21.1 jar only. Claim mod hooks only work on the versions those mods are made for.
 
 ## Burst shapes
 
@@ -143,7 +160,7 @@ launcher.fire(1)
 
 ## Automation switches
 
-`features.toml` `[automation]`: `launcher_pipes`, `workbench_copying`, `copy_recipe`, `create_deployer` and `computercraft`. All on by default. Create and CC: Tweaked are optional; the mod works without them.
+`features.toml` `[automation]`: `launcher_pipes`, `workbench_copying`, `copy_recipe`, `create_deployer` and `computercraft` (the last two in the 1.21.1 jar only). All on by default. Create and CC: Tweaked are optional; the mod works without them.
 
 ## Size
 
@@ -197,7 +214,12 @@ When another installed mod already does the same job, that feature turns itself 
 
 ## Building
 
-`gradlew build`. The jar is `build/libs/codex_fireworks-<version>.jar`.
+All jars land in `build/libs/`.
+
+- 1.21.1: `gradlew build` (Java 21)
+- 1.21.3 and up: `gradlew -p versions assemble` (the 26.x jars need JDK 25; Gradle downloads it if it's missing)
+
+The 1.21.1 code is in `src/`. The newer versions share the code in `versions/common`, built as is for 1.21.3 - 1.21.5 (with the calls that differ between those in `versions/v3`, `v4` and `v5`). The later builds copy it with the rename lists in `versions/common6`, `common9`, `common11` and `mc26_*` applied, and swap in the files in `versions/e6`, `e9` and `e26` where the code changed too much for renames.
 
 ## License
 

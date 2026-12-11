@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "G": "minecraft:gunpowder",
+    "C": "minecraft:crafting_table"
+  },
+  "pattern": [
+    "PGP",
+    "GCG",
+    "PGP"
+  ],
+  "result": {
+    "id": "codex_fireworks:firework_workbench",
+    "count": 1
+  }
+}

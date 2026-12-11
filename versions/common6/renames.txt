@@ -1,0 +1,20 @@
+# 1.21.6 renamed or moved these. The shared code in versions/common (with the files in versions/e6 in place of
+# their common copies) is copied here with each line applied (regex => replacement), then compiled against 1.21.8.
+return "v4\.Compat4"; => return "v5.Compat5";
+return "v3\.Compat3"; => return "v5.Compat5";
+# block entities save and load through ValueOutput / ValueInput
+protected void saveAdditional\(@NotNull CompoundTag tag, @NotNull HolderLookup\.Provider registries\) \{ => protected void saveAdditional(@NotNull net.minecraft.world.level.storage.ValueOutput tag) {
+super\.saveAdditional\(tag, registries\); => super.saveAdditional(tag);
+new Out\(tag, registries\) => new Out(tag)
+protected void loadAdditional\(@NotNull CompoundTag tag, @NotNull HolderLookup\.Provider registries\) \{ => protected void loadAdditional(@NotNull net.minecraft.world.level.storage.ValueInput tag) {
+super\.loadAdditional\(tag, registries\); => super.loadAdditional(tag);
+new In\(tag, registries\) => new In(tag)
+# the block's onRemove is gone (the block entity's preRemoveSideEffects handles removal)
+^\s*super\.onRemove\(state, level, pos, newState, moving\);$ => 
+\.serverLevel\(\) => .level()
+\b(p|player|sp)\.server\b => $1.level().getServer()
+# the GUI pose is 2D
+g\.pose\(\)\.pushPose\(\) => g.pose().pushMatrix()
+g\.pose\(\)\.popPose\(\) => g.pose().popMatrix()
+(g\.pose\(\)\.translate\(.*), 0\); => $1);
+g\.pose\(\)\.scale\(s, s, 1\) => g.pose().scale(s, s)

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": "minecraft:redstone",
+    "C": "minecraft:clock",
+    "L": "codex_fireworks:launcher"
+  },
+  "pattern": [
+    "RCR",
+    "RLR"
+  ],
+  "result": {
+    "id": "codex_fireworks:show_controller",
+    "count": 1
+  }
+}
